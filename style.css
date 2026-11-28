@@ -94,7 +94,7 @@ body {
 .hero-content {
     position: relative;
     text-align: center;
-    padding: 40px 20px;
+    padding: 160px 20px 40px;
     animation: reveal 1.5s ease both;
 }
 
@@ -239,7 +239,7 @@ button:hover {
 }
 .brand-logo {
     position: absolute;
-    top: 75px;
+    top: 35px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 5;
