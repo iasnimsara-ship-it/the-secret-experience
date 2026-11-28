@@ -237,3 +237,23 @@ button:hover {
         font-size: 9px;
     }
 }
+.brand-logo {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.brand-logo img {
+    width: 110px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 12px rgba(212,175,55,0.3));
+}
+
+@media (max-width: 600px) {
+    .brand-logo img {
+        width: 85px;
+    }
+}
