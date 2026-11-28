@@ -11,7 +11,7 @@ html, body {
 }
 
 body {
-    background: #050914;
+    background: #050608;
     color: #ffffff;
     font-family: Arial, Helvetica, sans-serif;
     overflow-x: hidden;
@@ -20,6 +20,7 @@ body {
 .hero {
     position: relative;
     width: 100%;
+    min-height: 100vh;
     min-height: 100svh;
     display: flex;
     flex-direction: column;
@@ -28,9 +29,12 @@ body {
     isolation: isolate;
     background:
         radial-gradient(ellipse at 50% 45%,
-        rgba(0, 94, 255, 0.16),
+        rgba(0, 95, 255, 0.13),
         transparent 55%),
-        linear-gradient(135deg, #050914, #071426, #030711);
+        radial-gradient(ellipse at 50% 55%,
+        rgba(212, 175, 55, 0.08),
+        transparent 65%),
+        #050608;
 }
 
 .background-grid {
@@ -38,8 +42,8 @@ body {
     inset: 0;
     z-index: -1;
     background-image:
-        linear-gradient(rgba(0, 140, 255, 0.07) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 140, 255, 0.07) 1px, transparent 1px);
+        linear-gradient(rgba(0, 123, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 123, 255, 0.08) 1px, transparent 1px);
     background-size: 45px 45px;
     mask-image: linear-gradient(to bottom, transparent, black, transparent);
     animation: gridMove 20s linear infinite;
@@ -51,9 +55,9 @@ body {
     width: 350px;
     height: 350px;
     border-radius: 50%;
-    background: #006aff;
-    filter: blur(180px);
-    opacity: 0.18;
+    background: #087bff;
+    filter: blur(170px);
+    opacity: 0.17;
     top: 30%;
     left: 50%;
     transform: translateX(-50%);
@@ -69,7 +73,7 @@ body {
     padding: 30px 6%;
     font-size: 10px;
     letter-spacing: 2px;
-    color: #7890ad;
+    color: #a89972;
 }
 
 .system-status {
@@ -82,8 +86,9 @@ body {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #00e5ff;
-    box-shadow: 0 0 12px #00e5ff;
+    background: #d4af37;
+    box-shadow: 0 0 12px #d4af37;
+    animation: pulse 2s infinite;
 }
 
 .hero-content {
@@ -94,7 +99,7 @@ body {
 }
 
 .eyebrow {
-    color: #00bfff;
+    color: #168bff;
     font-size: 11px;
     letter-spacing: 5px;
     margin-bottom: 28px;
@@ -107,19 +112,20 @@ h1 {
     line-height: 1.1;
     background: linear-gradient(
         180deg,
-        #ffffff,
-        #9dcfff 55%,
-        #438bff
+        #fff4c2,
+        #d4af37 45%,
+        #8f6b18 75%,
+        #f5df91
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    filter: drop-shadow(0 0 25px rgba(0, 119, 255, 0.35));
+    filter: drop-shadow(0 0 22px rgba(212, 175, 55, 0.3));
 }
 
 .subtitle {
     margin-top: 25px;
-    color: #a9bbd2;
+    color: #c0c0c0;
     font-size: 12px;
     letter-spacing: 4px;
 }
@@ -136,48 +142,52 @@ h1 {
     width: 35px;
     height: 1px;
     background: #087bff;
+    box-shadow: 0 0 8px #087bff;
 }
 
 .access-line p {
     font-size: 9px;
-    color: #6486a9;
+    color: #a89972;
     letter-spacing: 3px;
 }
 
 button {
-    background: rgba(0, 106, 255, 0.12);
-    border: 1px solid #168bff;
-    color: #ffffff;
+    background: linear-gradient(
+        110deg,
+        rgba(212, 175, 55, 0.13),
+        rgba(0, 123, 255, 0.12)
+    );
+    border: 1px solid #d4af37;
+    color: #f5df91;
     padding: 17px 30px;
     font-size: 10px;
     letter-spacing: 3px;
     cursor: pointer;
     transition: 0.3s ease;
-    box-shadow: 0 0 20px rgba(0, 106, 255, 0.12);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.12);
 }
 
 button span {
     margin-left: 15px;
-    color: #00c8ff;
+    color: #168bff;
 }
 
 button:hover {
-    background: #087bff;
-    box-shadow: 0 0 35px rgba(0, 106, 255, 0.5);
+    background: rgba(212, 175, 55, 0.2);
+    border-color: #168bff;
+    box-shadow:
+        0 0 20px rgba(212, 175, 55, 0.25),
+        0 0 35px rgba(0, 106, 255, 0.3);
     transform: translateY(-3px);
 }
 
 .bottom-bar {
-    border-top: 1px solid rgba(0, 119, 255, 0.12);
+    border-top: 1px solid rgba(212, 175, 55, 0.18);
 }
 
 @keyframes gridMove {
-    from {
-        background-position: 0 0;
-    }
-    to {
-        background-position: 45px 45px;
-    }
+    from { background-position: 0 0; }
+    to { background-position: 45px 45px; }
 }
 
 @keyframes reveal {
@@ -189,6 +199,11 @@ button:hover {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
 }
 
 @media (max-width: 600px) {
